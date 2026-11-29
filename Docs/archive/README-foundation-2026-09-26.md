@@ -8,13 +8,13 @@ A planned Windows workstation toolkit for preparing, assigning, maintaining, tro
 
 | Audience | Start with | Purpose |
 | --- | --- | --- |
-| Field technician | [Task guides](Guides/README.md) | Find the procedure for an assigned job. |
-| Field technician | [Launchpad design](Launchpad/README.md) | Understand the proposed simple interface and task buttons. |
-| Deployment technician | [Current workstation baseline](Apps-Programs/workstation-environment.md) | Review the proposed Windows 11 25H2 environment. |
-| Assignment or asset-management staff | [Checklist outlines](Checklists/README.md) | See where existing assignment and return checklists will fit. |
-| Developer or maintainer | [Repository blueprint](Docs/Repository-Blueprint.md) | Review the complete proposed hierarchy and responsibilities. |
-| Developer or maintainer | [Script conventions](Scripts/README.md) | Keep scripts, wrappers, outputs, and validation consistent. |
-| Maintainer importing existing tools | [Migration map](Docs/Migration-Map.md) | Review the known repository content and screenshot inventory. |
+| Field technician | [Task guides](../../Guides/README.md) | Find the procedure for an assigned job. |
+| Field technician | [Launchpad design](../../Launchpad/README.md) | Understand the proposed simple interface and task buttons. |
+| Deployment technician | [Current workstation baseline](../../Apps-Programs/workstation-environment.md) | Review the proposed Windows 11 25H2 environment. |
+| Assignment or asset-management staff | [Checklist outlines](../../Checklists/README.md) | See where existing assignment and return checklists will fit. |
+| Developer or maintainer | [Repository blueprint](../Repository-Blueprint.md) | Review the complete proposed hierarchy and responsibilities. |
+| Developer or maintainer | [Script conventions](../../Scripts/README.md) | Keep scripts, wrappers, outputs, and validation consistent. |
+| Maintainer importing existing tools | [Migration map](../Migration-Map.md) | Review the known repository content and screenshot inventory. |
 
 ## Two ways into the same tools
 
@@ -31,4 +31,4 @@ The workstation baseline defines the desired environment; validation reports whe
 
 This repository is an early design and documentation staging area, not a completed or validated software release. New script names in the blueprint are proposed names; they must not be presented as working commands until implemented and tested.
 
-See [CHANGELOG.md](CHANGELOG.md) for documentation changes and [the blueprint](Docs/Repository-Blueprint.md) for implementation phases.
+See [CHANGELOG.md](../../CHANGELOG.md) for documentation changes and [the blueprint](../Repository-Blueprint.md) for implementation phases.
