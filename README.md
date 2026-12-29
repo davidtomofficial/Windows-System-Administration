@@ -8,7 +8,7 @@
 
 PowerShell development previews for reviewing Windows workstation evidence and producing offline reports. **Imaging & Provisioning** helps examine selected observations and local WIM metadata; **DeviceCare** turns basic device observations into readable findings.
 
-> **Permission required:** review the [rights and permission notice](LICENSE.md) before running, deploying, modifying or redistributing covered original work. Existing licenses, third-party rights and lawful exceptions remain intact. [Request permission](https://davidtomofficial.com/#contact).
+> **Permission required:** review the [rights and permission notice](LICENSE.md) before running, deploying, modifying or redistributing covered original work. Existing licenses, third-party rights and lawful exceptions remain intact. [Request permission](https://davidtomofficial.com/contact/#inquiry).
 
 ## Review the repository
 
