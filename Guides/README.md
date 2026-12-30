@@ -1,7 +1,6 @@
-[README.md](https://github.com/user-attachments/files/32687188/README.md)
-# Technician Guides — Outline
+# Technician guides
 
-These are planned procedures, not completed operating instructions. Each guide will identify the job, prerequisites, approved tool/button, expected result, restart implications, and when to escalate. The same task should be usable through the GUI or its documented BAT launcher.
+Start with the [two worked examples](../Docs/REVIEWER-GUIDE.md) to practice troubleshooting and workstation handoff. The planned guides below will cover each task’s prerequisites, expected result, restart requirements and escalation steps.
 
 | Planned guide | Scope |
 | --- | --- |

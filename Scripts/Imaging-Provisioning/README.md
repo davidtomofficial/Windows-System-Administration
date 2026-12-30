@@ -1,20 +1,35 @@
 # DTO Imaging & Provisioning
 
-**David Tom Official · Public source preview 0.2.0**
+DTO Imaging & Provisioning helps technicians check what changed on a Windows PC during setup. This **read-only PowerShell preview (0.2.0)** compares two workstation snapshots and produces an offline HTML report. It also lists services, inventories [local profiles](docs/PROFILE-INVENTORY.md) and reads names and indexes from Windows image (WIM) files.
 
-[Permission and license notice](LICENSE.md) · [Component TODO](TODO.md) · [Validation](docs/VALIDATION.md)
+[Project overview](https://davidtomofficial.com/windows-imaging-provisioning/#personal-development) · [PowerShell source](src/) · [Tests](tests/) · [Windows validation](docs/VALIDATION.md) · [Roadmap](TODO.md)
 
-[Synthetic developer proof package](docs/PROOF-PACKAGE.md): run a fictional before/after comparison, check independently authored expected JSON, and optionally create an offline report. The default proof writes no files and does not collect device data.
+## Compare selected workstation observations
 
-Covered original software requires explicit written permission unless an applicable existing license or law already permits use. This source preview is not an installer, a bootable Windows image, or a production release.
+In the [fictional before-and-after example](docs/PROOF-PACKAGE.md), the Windows version changes, two processors appear in a different order and the second snapshot lacks a BIOS version. The [comparison module](src/DTOSnapshotComparison.psm1) checks seven fields.
+
+| Result | What the technician sees |
+| --- | --- |
+| **1 changed** | The report shows the previous and current Windows versions. |
+| **5 unchanged** | The operating system name, architecture, manufacturer, model and processor names match despite the different processor order. |
+| **1 unknown** | The missing BIOS version calls for follow-up. |
+
+[Try the handoff exercise](https://davidtomofficial.com/would-you-hand-off-this-pc/) · [First snapshot](examples/fixtures/workstation-before.json) · [Second snapshot](examples/fixtures/workstation-after.json) · [Expected result](examples/expected/workstation-summary.json)
+
+**Next steps** include verifying that both snapshots belong to the same PC, checking required applications and peripherals, and recording technician signoff after a Windows 11 trial. Technicians decide when a device is ready for handoff.
+
+**Want to help?** Email David Tom at [david.tom@davidtomofficial.com](mailto:david.tom@davidtomofficial.com) to suggest a handoff check, discuss testing or request permission to contribute. Describe the scenario with fictional data and keep device reports private. Read the [contribution rules](https://github.com/davidtomofficial/Windows-System-Administration/blob/main/CONTRIBUTING.md) and [permission notice](LICENSE.md) first.
 
 ## Technician download and setup
 
-[Open the DTO download page](https://davidtomofficial.com/windows-imaging-provisioning/#technician-download)
+The [technician downloads](https://davidtomofficial.com/windows-imaging-provisioning/#technician-download) are separate Windows builds for authorized owner testing. The public source ZIP contains the review tools and examples.
 
-Start at the Windows 11 Pro x64 desktop after reset and initial Windows setup. The private DTO page lists the current Azure-signed build for owner testing, with a Windows installer, portable ZIP and Standard offline trial disc (ISO). Staff rollout still needs the live DTO access service, managed publisher trust and a full post-reset trial.
+<details>
+<summary>Windows 11 setup, application choices and recovery instructions for authorized testers</summary>
 
-1. **Sign in and download.** Sign in on the DTO website and open the private technician page. Use the authorized Microsoft account for the SharePoint library. For standalone owner testing, download the three **Standard offline kit** parts and `VERIFY-AND-JOIN.txt` individually into one local folder. For the managed staff pilot, choose the signed **Windows installer (MSI)** or **portable ZIP**.
+Start at the Windows 11 Pro x64 desktop after reset and initial Windows setup. The private page lists the Azure-signed installer, portable ZIP and Standard offline trial disc (ISO). Staff rollout requires the live DTO access service, managed publisher trust and a full post-reset trial.
+
+1. **Sign in and download.** Sign in on the DTO website and open the private technician page. Use the authorized Microsoft account for the SharePoint library. For standalone owner testing, download the three **Standard offline kit** parts and `VERIFY-AND-JOIN.txt` individually into one local folder. For authorized testing of the managed launcher, choose the signed **Windows installer (MSI)** or **portable ZIP**.
 2. **Verify the download.** For the Standard kit, keep the original part names and run the verification block in `VERIFY-AND-JOIN.txt` from 64-bit Windows PowerShell in that folder. It verifies each part and joins the ISO. For the MSI or ZIP, run `Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Downloads\your-download.msi'` with the actual path and compare the result with the private page.
 3. **Open the signed build.** For Standard kits from 0.9.263 onward, mount the verified ISO and open 64-bit Windows PowerShell at the mounted drive root. Run the complete block from `START-HERE.txt`. It checks the Chrome and VLC installers on the disc, extracts the dashboard to a local folder, and prints the path to its launcher. Keep the disc mounted for preparation. For earlier kits, follow their bundled start guide. For the managed MSI, search Start for **DTO Imaging & Provisioning** after installation. For the managed ZIP, choose **Extract All** and open `Start-StaffImaging.cmd`. The launcher requires managed DTO access settings, Windows publisher trust and the Microsoft account approved by the DTO owner.
 4. **Check the PC and prepare files.** Select the released **Standard standalone** profile and choose **Check this PC**. Use **Check and prepare files** for online downloads. For Standard kits from 0.9.263 onward, choose **Prepare local files** and select the mounted drive. For earlier discs, select the copied installer folder from the bundled start guide. For other approved local installers, select the folder containing those files.
@@ -39,70 +54,78 @@ For installers in a synced SharePoint or OneDrive folder, choose **Always keep o
 | Microsoft 365 Apps and Adobe Creative Cloud | Open the publisher page and use the client’s authorized account and deployment package. |
 | Edge PDF reader, five runtime dependencies and three manufacturer tools | Check the existing PDF capability, application dependencies and device manufacturer before deciding what the PC needs. |
 
-## Implemented scope
-
-Privacy-conscious workstation observations, bounded service inventory, read-only local WIM metadata/index review, optional SHA-256 hashing and a DTO offline HTML report. A separate comparison module compares selected before/after workstation observations. An additional [profile inventory command](docs/PROFILE-INVENTORY.md) provides read-only profile observations for DTO-WSA-015. The original full desktop workflow has not been migrated.
+</details>
 
 ## Authorized development use
 
-Review the source and respect normal script-execution policy. No bypass or automatic elevation occurs; DISM image inspection may require elevation.
+Obtain explicit written permission for covered software unless an existing license, agreement or law permits use. Work from this component directory under normal script execution policy. The [fictional example](examples/Invoke-SyntheticProof.ps1) runs in Windows PowerShell 5.1 or PowerShell 7 and checks its output against the expected JSON. By default it writes no files and collects no device data.
+
+```powershell
+.\examples\Invoke-SyntheticProof.ps1
+```
+
+<details>
+<summary>Read local workstation, service and Windows image data</summary>
+
+On a Windows computer you are authorized to inspect, select a local image and index. Windows image inspection uses DISM, which may require elevation and write diagnostic logs. The module leaves elevation to the operator.
 
 ```powershell
 Import-Module .\src\DTOImaging.psm1 -Force
 $device = Get-DTOWorkstationSnapshot
 $services = Get-DTOServiceSnapshot
 $image = Get-DTOImageReview -ImagePath 'C:\Images\install.wim' -Index 1
-# Optional full-file hash:
-$image = Get-DTOImageReview -ImagePath 'C:\Images\install.wim' -Index 1 -ComputeSha256
 $html = ConvertTo-DTOReviewHtml -Review ([pscustomobject]@{
-    Device=$device; Services=$services; Image=$image
+    Device = $device
+    Services = $services
+    Image = $image
 })
 ```
 
-Computer name is opt-in through `-IncludeComputerName`. Snapshot schema 2 uses `Sections` and completeness fields, not the old flat fields. Partial, missing or failed evidence does not establish absence or device readiness. A stopped service is an observation, not a fault finding.
+- Workstation snapshots use schema 2 with per-section coverage. Computer names require `-IncludeComputerName`. A partial inventory cannot establish absence. A stopped service alone does not establish a fault.
+- Supply a nonempty local `.wim` file on a fixed or removable drive with no reparse points in its path. The command reads index metadata without mounting the image, applying it or changing partitions. Add `-ComputeSha256` to calculate a full-file hash. Verify authenticity, licensing and compatibility separately. Size and timestamp checks do not lock a file against concurrent changes.
+- The report stays in memory as an HTML string. Review device, service and image names before saving or sharing it. The preview sends no reports or periodic check-ins.
 
-WIM inspection accepts nonempty local `.wim` files on fixed/removable drives without reparse traversal. It does not mount/apply images or modify partitions. DISM may write normal diagnostic logs. Hash/size/timestamp checks do not establish authenticity, licensing, supported OS contents, a concurrency lock or compatibility. ESD, split WIM, VHD and network paths are not accepted in this increment.
+</details>
 
-The HTML is returned as a string; no automatic save, upload or email. Hardware, service and image names can still be sensitive. Review before sharing.
+<details>
+<summary>Compare two trusted snapshots with PowerShell</summary>
 
-## Compare selected workstation observations
-
-DTO-WSA-010 / DTO-IMG-004 and DTO-IMG-007 now have a bounded comparison implementation. Keep both original observations and choose the intended pair yourself. The comparison never establishes that the records came from the same device, that a change was successful, or that the workstation is ready for handoff.
+Keep the originals and select the intended pair of schema 2 snapshots yourself. Use trusted local objects for the comparison.
 
 ```powershell
 Import-Module .\src\DTOImaging.psm1 -Force
 Import-Module .\src\DTOSnapshotComparison.psm1 -Force
-# $before and $after are separately retained Get-DTOWorkstationSnapshot results.
-# For a selected saved JSON observation, use Get-Content -LiteralPath ... -Raw | ConvertFrom-Json.
+# $before and $after are separate Get-DTOWorkstationSnapshot results.
 $comparison = Compare-DTOWorkstationSnapshot -Before $before -After $after
 $comparison.Rows | Select-Object Source, Field, State, BeforeValues, AfterValues
 $html = ConvertTo-DTOReviewHtml -Review $comparison
 ```
 
-Seven known OS, hardware, BIOS and processor-name fields have `Changed`, `Unchanged` or `Unknown` results. Missing, partial, duplicate or contradictory source evidence stays unknown; available valid values remain visible for review. CPU names form a case-sensitive multiset: order is ignored, repeated names still count, and no socket mapping is inferred. Other text values are compared exactly. Both original UTC timestamps are retained; reversed time order is refused and equal times are labeled. This is an in-process data contract for trusted local objects, not a parser for arbitrary untrusted PowerShell objects.
+Missing, partial, duplicate or contradictory source records leave the affected field unknown. Text comparisons are exact. Processor order is ignored but repeated names count. The module preserves both UTC timestamps, flags equal times and rejects reversed order. It omits computer names, serials, paths and unrecognized fields.
 
-Computer names, serials, paths and unrecognized fields are omitted. Hardware and OS values may still be sensitive. `ComparisonComplete` describes the seven compared fields only; `SameDeviceVerified`, `DeploymentAccepted` and `ChangesAllowed` remain false. Required/optional workflow checks, peripheral validation and human signoff remain open. See the [worked example and contract](https://github.com/davidtomofficial/Windows-System-Administration/blob/main/Docs/WORKSTATION-COMPARISON.md).
+`ComparisonComplete` covers only the seven fields above. `SameDeviceVerified`, `DeploymentAccepted` and `ChangesAllowed` stay false. See the [comparison rules and worked example](https://github.com/davidtomofficial/Windows-System-Administration/blob/main/Docs/WORKSTATION-COMPARISON.md) for DTO-WSA-010, DTO-IMG-004 and DTO-IMG-007.
 
-## Checks and packaging
+</details>
+
+<details>
+<summary>Checks and packaging</summary>
+
+Run native checks only on an authorized, disposable Windows lab machine.
 
 ```powershell
 .\tests\Run-Checks.ps1
-# Disposable Windows lab: creates/removes a synthetic text-file WIM.
+# Creates and removes a synthetic text-file WIM.
 .\tests\Run-Checks.ps1 -Native
 .\tests\Run-ProfileChecks.ps1
-# Reads profile metadata on the authorized Windows test host:
+# Reads profile metadata on the authorized Windows test host.
 .\tests\Run-ProfileChecks.ps1 -Native
 python .\tests\test_package.py
 python .\tools\package.py --output DTO-Imaging-0.2.0.zip
 python .\tools\package.py --verify DTO-Imaging-0.2.0.zip
 ```
 
-The explicit allowlist in `tools/package.py` packages source, tests, documentation and LICENSE.md with MANIFEST.json. Python 3.9+ is for packaging; it is not required by the Windows observation scripts. A package checksum is not publisher trust or deployment acceptance.
+The allowlist in `tools/package.py` selects source, tests, documentation and `LICENSE.md` for the archive and its `MANIFEST.json`. Python 3.9+ handles packaging. The Windows observation scripts run without Python. Verify publisher trust and deployment readiness separately from package integrity.
 
-## Identity and future check-ins
+[Migration scope](docs/MIGRATION.md) · [Windows administration plan](https://github.com/davidtomofficial/Windows-System-Administration/blob/main/Docs/DTO-WINDOWS-ADMIN-TODO.md) · [Future licensed-build requirements (DTO-IMG-014)](https://github.com/davidtomofficial/Windows-System-Administration/blob/main/Docs/USAGE-CHECK-IN.md)
 
-DTO colors and public contact remain in the report. Full WPF and official native icon integration remain open. Contact: david.tom@davidtomofficial.com.
-
-**Periodic check-ins are not implemented or active.** The future permission-licensed-build requirement is DTO-IMG-014, linked to shared DTO-WSA-042–046 in the [repository review TODO](../../Docs/REPOSITORY-REVIEW-TODO.md) and [draft check-in requirements](../../Docs/USAGE-CHECK-IN.md). These repository-level documents are outside the standalone ZIP; the [online requirements](https://github.com/davidtomofficial/Windows-System-Administration/blob/main/Docs/USAGE-CHECK-IN.md) is separate. A check-in outage must never interrupt imaging/recovery.
-
-[Windows administration master](../../Docs/DTO-WINDOWS-ADMIN-TODO.md) · [Migration scope](docs/MIGRATION.md) · [Portfolio](https://davidtomofficial.com/)
+</details>

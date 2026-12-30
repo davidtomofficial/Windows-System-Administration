@@ -1,19 +1,18 @@
-[README.md](https://github.com/user-attachments/files/32687179/README.md)
-# Technician Launchpad — Design Outline
+# Technician Launchpad design
 
-**Status:** Planned. No GUI, BAT launchers, or task catalog has been implemented by this foundation draft.
+The [current planner](README.md) checks a catalog of proposed support tasks offline. This design describes the future interface and how it would run approved actions.
 
 ## Purpose
 
 Provide a small Python window with clearly labeled buttons for reviewed support tasks. The user selects a task, sees its prerequisites and effects, runs it, and receives a readable result. Plain labels and reliable behavior are the priority.
 
-The execution chain will be:
+The proposed workflow passes a known task from the interface to PowerShell.
 
 ```text
 app.py → actions.json → a known BAT launcher → a known PowerShell task → results
 ```
 
-BAT files also work directly when Python is unavailable. A future packaged GUI can improve distribution, but the underlying tasks remain independent of the interface.
+The design also calls for direct BAT access when Python is unavailable. A future packaged GUI can improve distribution, but the underlying tasks remain independent of the interface.
 
 ## Proposed first screen
 

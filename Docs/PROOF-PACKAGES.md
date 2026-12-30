@@ -1,6 +1,6 @@
 # Reproduce the two flagship workflows
 
-**DTO-GH-ORG-006 · Developer evidence · November 6, 2026**
+[View both worked examples](REVIEWER-GUIDE.md) · [Contribution guide](../CONTRIBUTING.md) · [Email David Tom](mailto:david.tom@davidtomofficial.com)
 
 These small proof packages let an authorized reviewer inspect a complete, implemented workflow without collecting information from their computer. Every input is fictional. Each script calls the existing public component functions, checks an independently authored expected result, and optionally exports a local HTML report and JSON summary to a new directory.
 
@@ -54,14 +54,10 @@ The ten-file fictional output artifact `13539006936` was downloaded and verified
 
 The first run, `42289705342`, stopped because the new DeviceCare proof referenced an exception type that Windows PowerShell 5.1 could not resolve. The assertion now checks the exact error ID and reflected type name; the successful rerun retains the specific refusal requirement. No component application fix or weakened expectation was needed. The initial source baseline remains `ae4117acbd5b013560fcf30ddedec2ce56381151`, with its earlier comparison, profile-inventory and shared-result work preserved.
 
-## Language, contribution and design decisions
+## Tools and authorship
 
-PowerShell implements the selected Windows component APIs and both demonstrations. JSON holds fictional inputs and independent expected output. The existing HTML/CSS renderers present the evidence. Python builds and checks source packages and compares saved proof results; this does not establish Python as a device-management runtime. Follow the source links in each component guide instead of using language badges as proof.
-
-David Tom owns the personal project direction and selected the Imaging/DeviceCare priorities, scope and evidence requirements. This proof-package increment was drafted and reviewed with AI assistance under that direction, including scripts, fixtures and documentation. The recorded execution is automated CI. It does not establish that David manually authored every line or performed attended acceptance, and it makes no claim about employer systems, ticket counts or workplace outcomes.
-
-The main design choices are explicit uncertainty, a small declared field scope, independently authored expectations, opt-in report export, and source-linked evidence. They make the demonstration easy to inspect while leaving collection, operational safety and wider product acceptance as separate questions.
+David Tom chose the scope, priorities and review criteria for these personal projects. He used AI assistance to develop and review the examples, fixtures and documentation. PowerShell runs the checks, JSON records the expected results, HTML and CSS present the findings, and Python checks the packages and compares the results across PowerShell versions.
 
 ## Status and next work
 
-This completes the two-flagship basic-workflow proof increment of [DTO-GH-ORG-006](REPOSITORY-REVIEW-TODO.md). Broader portfolio acceptance stays open. The [Imaging TODO](../Scripts/Imaging-Provisioning/TODO.md) and [DeviceCare TODO](../Scripts/DeviceCare/TODO.md) retain implementation authority. Full workstation handoff, native desktop migration, actual maintenance, installers/recovery, live check-ins and attended Windows 11/accessibility checks remain separately tracked. No A+ grade or operational release is awarded by these proofs.
+These examples cover the two workflows in [DTO-GH-ORG-006](REPOSITORY-REVIEW-TODO.md). See the [Imaging plan](../Scripts/Imaging-Provisioning/TODO.md) for workstation handoff checks and the [DeviceCare plan](../Scripts/DeviceCare/TODO.md) for desktop and accessibility testing. The test results describe these fictional examples only.

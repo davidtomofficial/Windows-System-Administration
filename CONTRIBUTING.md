@@ -1,6 +1,16 @@
-# Contribution and review rules
+# Contributing to Windows System Administration
 
-Read [LICENSE.md](LICENSE.md) first. Request explicit permission before using or contributing covered original software outside an existing grant. Do not submit material whose ownership or license you cannot establish. Keep the applicable permission, license and provenance clear before submitting a change.
+Have a technician workflow to suggest or a test case we should cover? Email David Tom at [david.tom@davidtomofficial.com](mailto:david.tom@davidtomofficial.com?subject=Windows%20project%20contribution). Include the project name, the situation and what you would expect to see. A short fictional example is enough. Please keep employer, user and device data private.
+
+## Where feedback helps
+
+- **[DeviceCare](Scripts/DeviceCare/TODO.md)** · Which findings are hard to interpret with a keyboard or screen reader?
+- **[Imaging & Provisioning](Scripts/Imaging-Provisioning/TODO.md)** · What information would help the next technician verify a handoff?
+- **[Technician Launchpad](Launchpad/TODO.md)** · When might a task report success while the follow-up check fails?
+
+## Before contributing code or documentation
+
+Read [LICENSE.md](LICENSE.md) first. Obtain explicit written permission where required before running, changing or submitting covered material. You can use the email above or the [portfolio inquiry form](https://davidtomofficial.com/contact/#inquiry). Do not submit material whose ownership or license you cannot establish. Keep the applicable permission, license and provenance clear before submitting a change.
 
 ## Submission rights and existing terms
 

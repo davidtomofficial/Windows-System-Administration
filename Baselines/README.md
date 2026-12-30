@@ -1,10 +1,8 @@
-# Baselines — Desired Workstation State
+# Workstation baselines
 
-Baselines define what a supported workstation should contain and how readiness is assessed. They are separate from implementation scripts and completed device checklists.
+The [Windows 11 baseline draft](../Apps-Programs/workstation-environment.md) describes the software and settings a general office PC needs before handoff. A [device checklist](../Checklists/README.md) records what a technician verified on an individual machine.
 
-The current authoritative draft remains [Apps-Programs/workstation-environment.md](../Apps-Programs/workstation-environment.md). This planning pass preserves that file.
-
-When the proposed hierarchy is adopted:
+## Next steps
 
 1. Move the full draft to `Workstation/Windows11-25H2.md`.
 2. Replace the old file with a short link to the new location.
