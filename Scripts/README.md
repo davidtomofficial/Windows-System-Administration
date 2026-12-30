@@ -1,17 +1,22 @@
 # Windows scripts
 
-**Current status:** DeviceCare and Imaging & Provisioning are executable PowerShell development previews on `main`. Both collect local observations and produce offline reports. Review the component's implemented scope, permissions and validation limits before running it.
+These read-only PowerShell tools collect local information and produce offline reports. [Walk through two examples](../Docs/REVIEWER-GUIDE.md) or choose a task below.
 
 ## Current components
 
-| Component | Implemented scope | Source and review |
-|---|---|---|
-| DeviceCare 0.2.0 | OS, memory and system-drive observations; two configurable threshold findings; offline DTO HTML report | [README](DeviceCare/README.md) · [Source](DeviceCare/src/) · [Checks](DeviceCare/tests/) · [TODO](DeviceCare/TODO.md) |
-| Imaging & Provisioning 0.2.0 | Workstation and bounded service observations; selected before/after snapshot comparison; local WIM metadata/index review, optional SHA-256 and offline report | [README](Imaging-Provisioning/README.md) · [Source](Imaging-Provisioning/src/) · [Checks](Imaging-Provisioning/tests/) · [TODO](Imaging-Provisioning/TODO.md) |
+| Task | Example and source |
+| --- | --- |
+| Check memory and free space | [DeviceCare findings](DeviceCare/README.md) · [Rules](DeviceCare/src/DeviceCare.psm1) |
+| Compare a PC before and after an update | [Imaging & Provisioning](Imaging-Provisioning/README.md) · [Comparison](Imaging-Provisioning/src/DTOSnapshotComparison.psm1) |
+| Review local services and Windows image metadata | [Windows checks](Imaging-Provisioning/src/DTOImaging.psm1) · [Image review](Imaging-Provisioning/src/Get-DTOImageReview.ps1) |
+| Inventory local profiles with identifiers omitted by default | [Profile guide](Imaging-Provisioning/docs/PROFILE-INVENTORY.md) · [Collector](Imaging-Provisioning/src/ProfileInventory.psm1) |
 
-These previews do not implement general maintenance/repair, OS image application, partitioning or installer execution. Automated Windows Server checks do not establish attended Windows 11 acceptance. The [review guide](../Docs/REVIEWER-GUIDE.md) identifies source revisions and recorded runs. The separate [Launchpad](../Launchpad/README.md) remains a non-executable planning catalog.
+Both public previews are version 0.2.0. Review [permissions](../LICENSE.md) before running them. The [Launchpad plan](../Launchpad/README.md) describes how these tools will share results. For feedback, email [david.tom@davidtomofficial.com](mailto:david.tom@davidtomofficial.com).
 
-[Current task authorities](../Docs/DTO-WINDOWS-ADMIN-TODO.md) · [Permission notice](../LICENSE.md) · [Repository home](../README.md)
+[DeviceCare tests](DeviceCare/tests/) · [Imaging tests](Imaging-Provisioning/tests/) · [Active tasks](../Docs/DTO-WINDOWS-ADMIN-TODO.md) · [Repository home](../README.md)
+
+<details>
+<summary><strong>Development conventions and release checks</strong></summary>
 
 ## Development conventions
 
@@ -60,3 +65,5 @@ Do not solve dependency or execution-policy failures through a blanket bypass. C
 For each new or changed tool, validate both intended behavior and failure handling. Use mocked service calls or synthetic data for unit tests and controlled lab devices for installation, enrollment, restart, and removal scenarios. State which PowerShell runtime each entry point requires; Windows PowerShell 5.1 and PowerShell 7 are not interchangeable for every module.
 
 Release the script, BAT wrapper, task metadata, guide, and relevant test evidence together. A validation failure must remain visible to the technician. A successful script exit alone does not mean the workstation meets every baseline requirement.
+
+</details>

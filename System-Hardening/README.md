@@ -1,12 +1,10 @@
-# System Hardening — Foundation Outline
+# System hardening
 
-Use this area for reviewed security policy intent, settings, rationale, compatibility notes, and approved exceptions. The common workstation baseline links to applicable policies rather than copying them into each script or department profile.
+The [network policy references](Policies/Network/README.md) document historical Windows firewall settings. The [workstation baseline](../Apps-Programs/workstation-environment.md) describes the broader security requirements for a PC before it goes into service.
 
-The existing GitHub firewall text files require content review before classification as documentation, reference exports, or deployable configuration. See the [migration map](../Docs/Migration-Map.md).
+## Policy review plan
 
-Proposed future folders are `Policies/` and `Exceptions/`. A policy should record its owner, applicable platform/profile, settings, deployment mechanism, validation method, and review date. An exception should record scope, justification, owner, compensating measures where needed, and review/expiration.
-
-Scripts that inspect or apply settings live in `Scripts/`. Test the combined effect of local policies, Group Policy, Intune, and application management before designating a configuration as ready for deployment.
+Each policy should identify the owner, applicable Windows version, settings, rationale, deployment method and date of review. Record the scope, approval, compensating measures and expiry of any exception. Review policies with local settings, Group Policy, Intune and application requirements together before rollout.
 
 ## Retained historical references
 

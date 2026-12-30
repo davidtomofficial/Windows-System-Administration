@@ -1,7 +1,6 @@
-[README.md](https://github.com/user-attachments/files/32687278/README.md)
-# Device Checklists — Reserved Outlines
+# Device checklists
 
-**Status:** Structure only. Existing organizational checklists will be supplied and incorporated later. These outlines do not replace the current approved procedures.
+These outlines identify what a technician should record at each stage of a PC’s service life. The [handoff exercise](https://davidtomofficial.com/would-you-hand-off-this-pc/) shows how to distinguish a finished update from a verified workstation. Use your organization’s approved procedures for live work.
 
 | Planned checklist | Sections to reserve |
 | --- | --- |

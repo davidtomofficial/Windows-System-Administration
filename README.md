@@ -1,58 +1,44 @@
-<a href="https://davidtomofficial.com/"><img align="right" src="Scripts/DeviceCare/brand/dto-header-monogram.svg" width="72" height="72" alt="David Tom Official DT monogram" /></a>
+<a href="https://davidtomofficial.com/"><img align="right" src="Scripts/DeviceCare/brand/dto-header-monogram.svg" width="72" height="72" alt="David Tom Official" /></a>
 
 # Windows System Administration
 
-**David Tom Official · Systems, Automation & Software**
+I build PowerShell tools for technicians who troubleshoot Windows PCs and prepare them for the next user. These two read-only previews turn local checks into offline reports that another technician can review.
 
-[Portfolio](https://davidtomofficial.com/) · [GitHub profile](https://github.com/davidtomofficial) · [Current validation runs](https://github.com/davidtomofficial/Windows-System-Administration/actions/workflows/dto-integration-review.yml)
+[See both examples](Docs/REVIEWER-GUIDE.md) · [Portfolio](https://davidtomofficial.com/) · [Résumé](https://davidtomofficial.com/resume/) · [Windows test runs](https://github.com/davidtomofficial/Windows-System-Administration/actions/workflows/dto-integration-review.yml)
 
-PowerShell development previews for reviewing Windows workstation evidence and producing offline reports. **Imaging & Provisioning** helps examine selected observations and local WIM metadata; **DeviceCare** turns basic device observations into readable findings.
+## [DeviceCare](Scripts/DeviceCare/README.md)
 
-> **Permission required:** review the [rights and permission notice](LICENSE.md) before running, deploying, modifying or redistributing covered original work. Existing licenses, third-party rights and lawful exceptions remain intact. [Request permission](https://davidtomofficial.com/contact/#inquiry).
+**Where should I start on a slow PC?** DeviceCare checks memory use and available disk space against configurable thresholds. The report explains what triggered each finding and flags missing readings for follow-up.
 
-## Review the repository
+[Read a sample report](Docs/examples/devicecare-findings.png) · [Try the troubleshooting exercise](https://davidtomofficial.com/practice-exercises/devicecare-memory-and-disk-space/) · [Development plan](Scripts/DeviceCare/TODO.md)
 
-| Your goal | Start here |
-| --- | --- |
-| Understand the scope and evidence | [Five-minute review guide](Docs/REVIEWER-GUIDE.md) |
-| Inspect a complete example | [Imaging and DeviceCare example workflows](Docs/PROOF-PACKAGES.md), using fictional inputs |
-| Explore Imaging & Provisioning | [Source and usage](Scripts/Imaging-Provisioning/README.md) · [Case study](https://davidtomofficial.com/windows-imaging-provisioning/#personal-development) · [Remaining work](Scripts/Imaging-Provisioning/TODO.md) |
-| Explore DeviceCare | [Source and usage](Scripts/DeviceCare/README.md) · [Case study](https://davidtomofficial.com/devicecare/) · [Remaining work](Scripts/DeviceCare/TODO.md) |
+## [Imaging & Provisioning](Scripts/Imaging-Provisioning/README.md)
 
-## Implemented versus planned
+**What changed after a workstation update?** Compare two snapshots to see what changed, what stayed the same and what still needs verification. Technicians can also review local services, user profile metadata and Windows image files.
 
-Both components are **0.2.0 development previews**. Their current scope is local inspection and reporting.
+[See the comparison](Scripts/Imaging-Provisioning/docs/PROOF-PACKAGE.md#user-and-problem) · [Try the handoff exercise](https://davidtomofficial.com/would-you-hand-off-this-pc/) · [Development plan](Scripts/Imaging-Provisioning/TODO.md)
 
-| Project | Implemented today | Remaining product work |
-| --- | --- | --- |
-| Imaging & Provisioning | Selected workstation, service and profile observations; before/after comparison; local WIM metadata/index review and optional SHA-256 hash; offline HTML report | Same-device verification, full handoff, bootable images, OS deployment and installer/recovery qualification |
-| DeviceCare | Local OS, memory and system-drive observations; memory and free-space threshold findings; offline DTO HTML report | Full desktop application, maintenance/repair and installed-device acceptance |
+## How the tools fit together
 
-Incomplete evidence remains explicit. Profile age is a review signal; session coverage and removal eligibility are not established. Threshold findings do not certify overall device health.
+[Technician Launchpad](Launchpad/README.md) organizes 26 proposed support tasks. Its Python validator checks the catalog, and PowerShell and Python share a [format for recording results](Docs/TASK-RESULT-CONTRACT.md). The next step is to connect both previews so a technician can review findings in one place before authorizing any action.
 
-The [example-workflow record](Docs/PROOF-PACKAGES.md#verification-checkpoint) identifies the tested source, runtimes and results. Automated tests on Windows Server 2022 are separate from attended Windows 11 acceptance. The [quality contract](Docs/REPOSITORY-A-PLUS.md) keeps unverified criteria open; no A+ grade has been awarded.
+## Feedback and collaboration
 
-## For authorized developers
+I welcome feedback from technicians, accessibility reviewers and PowerShell developers. Send a workflow question, a fictional test case or a proposal to [david.tom@davidtomofficial.com](mailto:david.tom@davidtomofficial.com?subject=Windows%20administration%20project). Please leave out device reports and workplace data.
 
-Read the selected component README for its Windows PowerShell 5.1 entry points, prerequisites and output behavior. Use normal organizational execution policy. Python supports package and planning checks; the observation scripts do not require it.
+[Contribution guide](CONTRIBUTING.md) · [Request permission](https://davidtomofficial.com/contact/#inquiry) · [Rights and license](LICENSE.md)
 
-Observation workflows read local evidence. Explicit report/proof exports create local output files. Deployment, repairs, profile removal, automatic installation, reboot and remote management are outside the implemented preview scope.
-
-[Contribution rules](CONTRIBUTING.md) · [License scope](Docs/LICENSING.md) · [Source migration map](Docs/REPOSITORY-MIGRATION.md)
+This is personal portfolio work. Covered material requires written permission to run, modify or distribute unless an existing grant or law allows it.
 
 <details>
-<summary><strong>Planning and maintainer references</strong></summary>
+<summary><strong>Development, testing and project records</strong></summary>
 
-The [Technician Launchpad](Launchpad/README.md) contains an offline planning catalog, shared result contract and tests. Its [26 candidates](Launchpad/catalog.plan.json) remain non-executable; component adapters, GUI, BAT wrappers and task dispatch remain planned.
+Both public PowerShell previews are version 0.2.0. Local checks leave device settings unchanged. Explicit report exports write local files. The separate technician builds have their own access and testing requirements.
 
-[Periodic usage check-ins](Docs/USAGE-CHECK-IN.md) are a future licensed-build requirement. No collector endpoint, client integration, live usage count or enforcement is established.
-
-- [Windows administration master](Docs/DTO-WINDOWS-ADMIN-TODO.md)
-- [Repository review TODO](Docs/REPOSITORY-REVIEW-TODO.md)
-- [Bounded continuation prompt](Docs/WORK-AGENT-HANDOFF.md)
-- [Architecture blueprint](Docs/Repository-Blueprint.md)
-- [Task guides](Guides/README.md), [workstation baseline](Apps-Programs/workstation-environment.md) and [checklists](Checklists/README.md)
-
-These planning/reference materials retain their original context. A component's current README and evidence determine what is implemented.
+- [PowerShell entry points](Scripts/README.md) and [reproducible examples](Docs/PROOF-PACKAGES.md)
+- [Active development tasks](Docs/DTO-WINDOWS-ADMIN-TODO.md), [review tasks](Docs/REPOSITORY-REVIEW-TODO.md) and [quality criteria](Docs/REPOSITORY-A-PLUS.md)
+- [Architecture](Docs/Repository-Blueprint.md), [migration history](Docs/REPOSITORY-MIGRATION.md) and [maintainer handoff](Docs/WORK-AGENT-HANDOFF.md)
+- [Workstation baseline](Apps-Programs/workstation-environment.md), [technician guides](Guides/README.md) and [checklists](Checklists/README.md)
+- [License scope](Docs/LICENSING.md) and [proposed usage reporting](Docs/USAGE-CHECK-IN.md)
 
 </details>

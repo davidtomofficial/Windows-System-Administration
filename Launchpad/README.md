@@ -1,49 +1,41 @@
 # Technician Launchpad
 
-**David Tom Official · Planning implementation, not an executable toolbox**
+Technician Launchpad organizes **26 proposed Windows support tasks** by purpose, required permissions and potential impact. Its [Python planner](plan.py) validates and lists the [catalog](catalog.plan.json) offline. A technician can distinguish a read-only profile review from a destructive profile removal before choosing a procedure. The planner itself runs no device operations.
 
-The launchpad is intended to make reviewed technician jobs easy to find: preparation, validation, maintenance, management, troubleshooting, computer groups and device return. The current implementation validates and lists a 26-entry planning catalog and provides a shared result contract for future adapters. It cannot launch a script, upgrade Windows, remove profiles or delete data.
+## How technicians can tell whether a fix worked
 
-[Permission and licensing](../LICENSE.md) · [Active TODO](TODO.md) · [Windows administration master](../Docs/DTO-WINDOWS-ADMIN-TODO.md)
+A command can finish successfully while the original problem persists. The shared result format keeps three outcomes separate so a technician can see where to follow up.
 
-## Review now
+| Stage | Example from a [fictional test case](../Contracts/fixtures/task-result-cases.json#L296-L337) |
+| --- | --- |
+| Observation | The tool collected the information it needed. |
+| Action | The operation reported that it finished. |
+| Verification | The follow-up check could not confirm the change. |
 
-For an authorized development review:
+The [PowerShell module](../Shared/ResultContract.psm1) and [Python validator](result_contract.py) use the same [result format](../Docs/TASK-RESULT-CONTRACT.md). Their [shared tests](../Docs/TASK-RESULT-CONTRACT.md#validation-on-november-6-2026) cover incomplete evidence, restarts and cancelled work as well as contradictory results.
+
+## Where it’s headed
+
+The [development plan](TODO.md) starts with read-only connections to [DeviceCare](../Scripts/DeviceCare/README.md) and [Imaging & Provisioning](../Scripts/Imaging-Provisioning/README.md). Later steps add approved PowerShell operations and a technician interface. Each entry point will require the same checks for permissions, target selection and recovery.
+
+To suggest a technician workflow or discuss testing, email David Tom at [david.tom@davidtomofficial.com](mailto:david.tom@davidtomofficial.com). Use fictional examples and keep device or customer records private. Check the [permission notice](../LICENSE.md) and [contribution rules](../CONTRIBUTING.md) before submitting work.
+
+<details>
+<summary>Developer checks and design references</summary>
+
+Obtain written authorization where required and run these checks from the repository root.
 
 ```text
 python Launchpad/plan.py
 python Launchpad/test_plan.py
 python Launchpad/test_result_contract.py
-```
-
-Every catalog entry must remain `Planned`, with `launcher: null` and `executionEnabled: false`. The validator refuses executable mappings and malformed catalog fields.
-
-## Shared result contract
-
-[Task result contract v1](../Docs/TASK-RESULT-CONTRACT.md) records observation,
-action and verification separately. Its Python saved-input validator and
-PowerShell in-memory producer preserve source identity, original evidence time,
-partial or unknown coverage, cancellation, effects and restart state. Shared
-synthetic cases check accepted results and contradictory inputs. This does not
-connect the planner to DeviceCare or Imaging; those adapters remain open.
-
-The result validator reads only a caller-selected local file:
-
-```text
 python Launchpad/result_contract.py --help
 ```
 
-## Intended architecture
+The catalog requires `executionEnabled: false`, a null launcher and a `Planned` state for each entry. The planner rejects executable mappings and malformed entries. The result validator reads only a selected local file. The PowerShell module validates in-memory objects. Neither dispatches tasks.
 
-```text
-Technician chooses a reviewed job
-  -> Python interface or known BAT wrapper
-  -> one canonical PowerShell operation
-  -> scoped result, evidence and human handoff
-```
+The [original design](DESIGN.md) proposes a Python interface or an approved BAT wrapper for each named PowerShell operation. A future interface must keep diagnostics, planning and changes separate and exclude free-form commands.
 
-No free-form command executor. Direct PowerShell/BAT use must preserve the same prerequisites, target selection, authorization and recovery boundaries as the eventual GUI. Diagnostics, plan generation and state-changing operations remain separate.
+[Windows administration plan](../Docs/DTO-WINDOWS-ADMIN-TODO.md) · [Migration and cleanup requirements](../Docs/Technician-Migration-and-Cleanup.md) · [Future licensed-build requirements](../Docs/USAGE-CHECK-IN.md)
 
-Read [migration and cleanup requirements](../Docs/Technician-Migration-and-Cleanup.md) for Windows 10-to-11 and profile/data handling. Read [future check-in requirements](../Docs/USAGE-CHECK-IN.md) for the newly requested licensing/usage work. Neither document enables those features.
-
-The earlier [design outline](DESIGN.md) is retained for provenance. It is not evidence that its proposed buttons exist.
+</details>

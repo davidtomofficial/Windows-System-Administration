@@ -1,7 +1,6 @@
-[README.md](https://github.com/user-attachments/files/32687328/README.md)
-# Package Storage
+# Package storage
 
-This directory documents local package handling. The proposed `.gitignore` excludes installer payloads placed here while retaining this README.
+This guide explains how to verify a software package before adding it to a [workstation setup](../workstation-environment.md). Store approved installers separately from the public repository.
 
 Use official vendor distribution or approved internal package storage. Record source, publisher, version, architecture, signature validation, and file hash when acquiring a package. Confirm redistribution rights before including any vendor payload in a public release.
 
